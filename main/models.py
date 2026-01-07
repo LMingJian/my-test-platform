@@ -132,7 +132,7 @@ class Bug_Status(models.Model):
     status = models.BooleanField(default=True)
 
     def __str__(self):
-        return f'{self.status}'
+        return f'{self.name}'
 
 class Bug_Tag(models.Model):
     """缺陷标签"""
@@ -141,7 +141,7 @@ class Bug_Tag(models.Model):
     status = models.BooleanField(default=True)
 
     def __str__(self):
-        return f'{self.tag}'
+        return f'{self.name}'
 
 class Bug_Type(models.Model):
     """缺陷类型"""
@@ -151,7 +151,7 @@ class Bug_Type(models.Model):
     status = models.BooleanField(default=True)
 
     def __str__(self):
-        return f'{self.type}'
+        return f'{self.name}'
 
 class Bug_Data(models.Model):
     """缺陷数据"""

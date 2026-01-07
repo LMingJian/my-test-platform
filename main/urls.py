@@ -1,7 +1,7 @@
 from django.urls import path, re_path
-from . import views
 from django.views.static import serve
 from TestPlatform.settings import MEDIA_ROOT, STATIC_ROOT
+from main import views
 
 urlpatterns = [
     # 页面
