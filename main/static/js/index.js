@@ -38,9 +38,12 @@ $(document).ready(function(){
     },
   })
 
-  // 硬件
-  $('body').on('change', '#echart-select-hardware', function(){
-    $('#echart-select-software').val(0);
+  // 加载初始统计数据
+  myChart.showLoading();
+  $.statistics(1);
+
+  // 项目选择
+  $('body').on('change', '#echart-select-project', function(){
     $('#echart-select-type').val(0);
     if(this.value == 0){
       myChart.clear();
@@ -49,68 +52,29 @@ $(document).ready(function(){
     }else if(this.value == 999){
       myChart.showLoading();
       $('#echart-select-type').attr('disabled', true);
-      $.statistics(1);  // 1:硬件，2:软件，3:硬件类型，4:软件类型
+      $.statistics(1);
     }else{
       myChart.showLoading();
-      $.statistics(3, this.value.replace('h-', ''));
-      // 硬件 BUG 类型统计
-    }
-  })
-
-  // 软件
-  $('body').on('change', '#echart-select-software', function(){
-    $('#echart-select-hardware').val(0);
-    $('#echart-select-type').val(0);
-    if(this.value == 0){
-      myChart.clear();
-      $('#echart-select-type').attr('disabled', true);
-      return 0;
-    }else if(this.value == 999){
-      myChart.showLoading();
-      $('#echart-select-type').attr('disabled', true);
-      $.statistics(2);  // 1:硬件，2:软件，3:硬件类型，4:软件类型
-    }else if(this.value == 1){
-      myChart.showLoading();
-      $.statistics(4, 1)
-    }else if(this.value == 2){
-      myChart.showLoading();
-      $.statistics(4, 2)
-    }else if(this.value == 3){
-      myChart.showLoading();
-      $.statistics(4, 3)
-    }else if(this.value == 4){
-      myChart.showLoading();
-      $.statistics(4, 4)
+      $.statistics(2, this.value.replace('h-', ''));
     }
   })
 
   // 时间
   $('body').on('change', '#echart-select-type', function(){
-    var hard = $('#echart-select-hardware').val();
-    var soft = $('#echart-select-software').val();
+    var project = $('#echart-select-project').val();
+    myChart.showLoading();
+    pid = project.replace('h-', '');
     if(this.value == 0){
-      myChart.showLoading();
-      if(hard != 0 && hard != 999){
-        flag = 3;
-        pid = hard.replace('h-', '');
-      }
-      if(soft != 0 && soft != 999){
-        flag = 4;
-        pid = soft;
-      }
-      $.statistics(flag, pid);
+      flag = 2;
     }else if(this.value == 1){
-      myChart.showLoading();
-      if(hard != 0 && hard != 999){
-        flag = 5;
-        pid = hard.replace('h-', '');
-      }
-      if(soft != 0 && soft != 999){
-        flag = 6;
-        pid = soft;
-      }
-      $.statistics(flag, pid);
+      flag = 3;
     }
+    $.statistics(flag, pid);
   })
+
+  // 监听窗口事件，缩放时重建图表
+  window.addEventListener('resize', () => {
+    myChart.resize();
+  });
 
 })

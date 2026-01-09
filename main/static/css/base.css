@@ -1,16 +1,62 @@
+/* 整体框架 */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+main {
+  display: flex;
+  flex-wrap: nowrap;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* 侧边栏相关 */
+.bi {
+  vertical-align: -.125em;
+  pointer-events: none;
+  fill: currentColor;
+}
+
+.dropdown-toggle { 
+    outline: 0; 
+}
+
+.nav-link {
+  border-radius: 0;
+}
+
+/* 主体相关 */
+#container {
+    padding-top: 10px;
+    overflow-y: auto;
+    min-width: 1350px;
+}
+
+/* 字体相关 */
+.fw-semibold { 
+    font-weight: 600; 
+}
+
+.lh-tight { 
+    line-height: 1.25; 
+}
+
+/* 其他相关 */
 #back-button {
     margin-right: 8px; 
     max-width: 58px;
 }
 
-#container {
-    padding-top: var(--bs-gutter-x,.75rem);
-    overflow-y: auto;
-    min-width: 1030px;
-}
-
 .float-right {
     float:right;
+}
+
+.delete {
+    color: #CC3434; 
 }
 
 .margin-25 {
@@ -25,11 +71,6 @@
     margin-left: 75px
 }
 
-.overflow-y {
-    overflow-y: auto;
-    max-height: 90vh;
-}
-
 .height-500 {
     height: 500px;
 }
@@ -38,42 +79,10 @@
     height: 600px;
 }
 
-.width-400 {
-    width: 400px;
-}
-
-.width-120 {
-    width: 120vh!important;
-}
-
-.width-60 {
-    width: 57vh!important;
-}
-
 .width-25 {
     width: 25vh!important;
 }
 
-.width-220 {
-    width: 220px;
-}
-
-.width-70 {
-    width: 70px;
-}
-
 .min-width-600 {
     min-width: 600px;
-}
-
-.display-none {
-    display: none;
-}
-
-.w-35 {
-    width: 35%!important;
-}
-
-.delete {
-    color: #CC3434; 
 }
