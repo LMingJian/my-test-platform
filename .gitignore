@@ -8,6 +8,8 @@ __pycache__/
 
 # Users
 *migrations/
+media/
+!.gitkeep
 
 # Distribution / packaging
 .Python
