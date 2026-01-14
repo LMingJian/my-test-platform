@@ -38,7 +38,7 @@ $(document).ready(function() {
 
     $.ajax({
         type: 'get',
-        url: 'api/get_case_data',
+        url: '/api/get_case_data',
         data: {'cid': cid},
         success: function(res){
             if(res.status !== 10000){
@@ -56,7 +56,7 @@ $(document).ready(function() {
             let name = $('.edit').text()
             $.ajax({
                 type: 'post',
-                url: 'api/modify_case_data',
+                url: '/api/modify_case_data',
                 data: {'cid': cid, 'case_name': name, 'case_data': JSON.stringify(data)},
                 headers: { 'X-CSRFToken': csrftoken },
                 success: function(res){
@@ -100,7 +100,7 @@ $(document).ready(function() {
         let name = $('.edit').text()
         $.ajax({
             type: 'post',
-            url: 'api/modify_case_data',
+            url: '/api/modify_case_data',
             data: {'cid': cid, 'case_name': name, 'case_data': JSON.stringify(data)},
             headers: { 'X-CSRFToken': csrftoken },
             success: function(res){
@@ -123,7 +123,7 @@ $(document).ready(function() {
         }
         $.ajax({
             type: 'get',
-            url: 'api/get_next_case',
+            url: '/api/get_next_case',
             data: parm,
             success: function(res){
                 if(res.status !== 10000){
@@ -133,9 +133,9 @@ $(document).ready(function() {
                     let message = res.message
                     if(message != 'None'){
                         if(uid != 'Null'){
-                            $(window).attr('location', `/case_make?cid=${message}&pid=${pid}&user=${uid}`);
+                            $(window).attr('location', `/case/make?cid=${message}&pid=${pid}&user=${uid}`);
                         }else{
-                            $(window).attr('location', `/case_make?cid=${message}&pid=${pid}`);
+                            $(window).attr('location', `/case/make?cid=${message}&pid=${pid}`);
                         }
                     }else{
                         $(".toast-body").text('已经是最后一个了');
@@ -154,7 +154,7 @@ $(document).ready(function() {
         }
         $.ajax({
             type: 'get',
-            url: 'api/get_back_case',
+            url: '/api/get_back_case',
             data: parm,
             success: function(res){
                 if(res.status !== 10000){
@@ -164,9 +164,9 @@ $(document).ready(function() {
                     let message = res.message
                     if(message != 'None'){
                         if(uid != 'Null'){
-                            $(window).attr('location', `/case_make?cid=${message}&pid=${pid}&user=${uid}`);
+                            $(window).attr('location', `/case/make?cid=${message}&pid=${pid}&user=${uid}`);
                         }else{
-                            $(window).attr('location', `/case_make?cid=${message}&pid=${pid}`);
+                            $(window).attr('location', `/case/make?cid=${message}&pid=${pid}`);
                         }
                     }else{
                         $(".toast-body").text('已经是第一个了');
@@ -180,11 +180,10 @@ $(document).ready(function() {
     $('#next-save').click(function(){
         let data = jm.get_data('node_tree');
         let name = $('.edit').text();
-        let user = $('#dropdownUser strong').text();
         $.ajax({
             type: 'post',
-            url: 'api/get_next_newCase',
-            data: {'cid': cid, 'case_name': name, 'case_data': JSON.stringify(data), 'creater': user},
+            url: '/api/get_next_newCase',
+            data: {'cid': cid, 'case_name': name, 'case_data': JSON.stringify(data), 'uid': uid},
             headers: { 'X-CSRFToken': csrftoken },
             success: function(res){
                 if(res.status !== 10000){
@@ -192,7 +191,7 @@ $(document).ready(function() {
                     return toast.show();
                 }else{
                     let message = res.message
-                    $(window).attr('location', `/case_make?cid=${message}&pid=${pid}`);
+                    $(window).attr('location', `/case/make?cid=${message}&pid=${pid}&user=${uid}`);
                 }
             }
         })
@@ -202,7 +201,7 @@ $(document).ready(function() {
         var status_id = $(this).attr('value')
         $.ajax({
             type: 'post',
-            url: 'api/modify_case_status',
+            url: '/api/modify_case_status',
             data: {'case_id': cid, 'status_id': status_id},
             headers: { 'X-CSRFToken': csrftoken },
             success: function(res){
@@ -212,10 +211,9 @@ $(document).ready(function() {
                 }else{
                     let message = res.message
                     if(message != 'None'){
-                        $(window).attr('location', `/case_make?cid=${message}&pid=${pid}`);
+                        $(window).attr('location', `/case/make?cid=${message}&pid=${pid}`);
                     }else{
-                        $(".toast-body").text('最后一个了');
-                        return toast.show();
+                        window.location.reload(); 
                     }  
                 }
             }

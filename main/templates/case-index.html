@@ -2,7 +2,7 @@
 
 {% block css %}{% endblock %}
 
-{% block sidebars_item4 %}
+{% block sidebars_item3 %}
 <a href="/case" class="nav-link active selected">
 {% endblock %}
 
@@ -17,7 +17,7 @@
 
     <!-- Item list -->
     <div id='list-content' class='min-width-600'>
-      <div class='row'>
+      <div class='row list-row'>
         {% for data in project_list %}
         {% cycle 'row1' 'row2' as rowcolors silent %}
         {% if rowcolors == 'row1' %}
@@ -68,8 +68,8 @@
       </div>
       <div class="modal-body">
         <div class="input-group mb-3">
-          <label for='case-name'><span class="input-group-text">项目名称</span></label>
-          <input type="text" class="form-control" id='case-name'>
+          <label for='project-name'><span class="input-group-text">项目名称</span></label>
+          <input type="text" class="form-control" id='project-name'>
         </div>
         <span>PS: 此处创建的项目会同步出现在缺陷收集</span>
       </div>

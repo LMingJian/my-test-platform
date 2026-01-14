@@ -1,7 +1,6 @@
 $(document).ready(function() {
 
     var pid = GetQueryString('id');
-    let user = $('#dropdownUser strong').text();
     let uid = $('#dropdownUser strong').prop('id').replace('user', '');
     const csrftoken = getCookie('csrftoken');
     var toast = new bootstrap.Toast($(".toast"));
@@ -16,14 +15,14 @@ $(document).ready(function() {
         $.ajax({
             type: 'post',
             url: 'api/create_case',
-            data: {'pid': pid, 'creater': user, 'uid': uid},
+            data: {'pid': pid, 'uid': uid},
             headers: { 'X-CSRFToken': csrftoken },
             success: function(res){
                 if(res.status !== 10000){
                     $(".toast-body").text('服务器异常');
                     return toast.show();
                 }else{
-                    $(window).attr('location', `/case_make?cid=${res.message}&pid=${pid}&user=${uid}`);
+                    $(window).attr('location', `/case/make?cid=${res.message}&pid=${pid}&user=${uid}`);
                 }
             }
         })

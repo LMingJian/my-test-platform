@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User
 from django.utils import timezone
 # Create your models here.
 
@@ -191,7 +192,7 @@ class Case_Data(models.Model):
     order = models.IntegerField(default=0)
     project = models.ForeignKey(Test_Project, on_delete=models.CASCADE)
     name = models.CharField(max_length=100, default='')
-    creater = models.CharField(max_length=100, default='')
+    creater = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
     create_time = models.DateTimeField(auto_now=True)
     status = models.IntegerField(choices=((1, '待测'), (2, '通过'), (3, '失败'), (4, '阻塞'), (5, '废弃')), default=1)
     data = models.CharField(max_length=2000, default='', blank=True, null=True)

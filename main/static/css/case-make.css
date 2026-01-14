@@ -1,6 +1,6 @@
 #jsmind_nav{
     width:250px;
-    height:600px;
+    height:650px;
     border:solid 1px #ccc;
     overflow:auto;
     float:left;
@@ -10,7 +10,7 @@
     position: relative;
     float:left;
     width: 1400px;
-    height: 600px;
+    height: 650px;
     background:#f4f4f4;
 }
 

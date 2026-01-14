@@ -66,7 +66,7 @@ $(document).ready(function(){
         type: 'get',
         success: function (data) {
            if (data.status == 10000) {
-             return window.location.reload();
+             return $(window).attr('location', '/');
            }
         }
       })

@@ -2,7 +2,7 @@
 
 {% block css %}{% endblock %}
 
-{% block sidebars_item4 %}
+{% block sidebars_item3 %}
 <a href="/case" class="nav-link active selected">
 {% endblock %}
 
@@ -40,15 +40,15 @@
         {% for each in case %}
         <tr>
           <td>{{each.order}}</td>
-          <td><a href="/case_make?cid={{each.id}}&pid={{project.id}}{% if all == 0 %}&user={{user.id}}{% endif %}">{{each.name}}</a></td>
-          {% if each.status == '通过' %}
+          <td><a href="/case/make?cid={{each.id}}&pid={{project.id}}&user={{user.id}}">{{each.name}}</a></td>
+          {% if each.status == 2 %}
           <td><span class='badge bg-success'>通过</span></td>
-          {% elif each.status == '失败' %}
+          {% elif each.status == 3 %}
           <td><span class='badge bg-danger'>失败</span></td>
-          {% elif each.status == '阻塞' %}
+          {% elif each.status == 4 %}
           <td><span class='badge bg-warning text-dark'>阻塞</span></td>
           {% else %}
-          <td><span class='badge bg-secondary'>{{each.status}}</span></td>
+          <td><span class='badge bg-secondary'>{{each.get_status_display}}</span></td>
           {% endif %}
           <td>{{each.creater}}</td>
           <td>{{each.create_time}}</td>
@@ -64,9 +64,9 @@
         <ul class="pagination">
           {% for each in page_count %}
           {% if forloop.counter == page_current %}
-          <li class="page-item active"><a class="page-link" href="?id={{project.id}}{% if all == 0 %}&user={{user.id}}{% endif %}&page={{forloop.counter}}">{{forloop.counter}}</a></li>
+          <li class="page-item active"><a class="page-link" href="?id={{project.id}}&user={{user.id}}&page={{forloop.counter}}">{{forloop.counter}}</a></li>
           {% else %}
-          <li class="page-item"><a class="page-link text-dark" href="?id={{project.id}}{% if all == 0 %}&user={{user.id}}{% endif %}&page={{forloop.counter}}">{{forloop.counter}}</a></li>
+          <li class="page-item"><a class="page-link text-dark" href="?id={{project.id}}&user={{user.id}}&page={{forloop.counter}}">{{forloop.counter}}</a></li>
           {% endif %}
           {% endfor %}
         </ul>

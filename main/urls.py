@@ -1,7 +1,7 @@
 from django.urls import path, re_path
 from django.views.static import serve
 from TestPlatform.settings import MEDIA_ROOT, STATIC_ROOT
-from main import views, viewsBug, viewsIndex, viewsRelease
+from main import views, viewsBug, viewsIndex, viewsRelease, viewsCase
 
 urlpatterns = [
     # 首页与登录页
@@ -46,45 +46,42 @@ urlpatterns = [
     path('api/delete_node', viewsBug.api_delete_node),
     path('api/export_bug', viewsBug.api_export_bug),
     
-    # 用例页
-    path('setting', views.view_setting, name='setting'),
-    path('case', views.view_case, name='case'),
-    path('case_make', views.view_case_make, name='case_make'),
+    # 用例管理页
+    path('case', viewsCase.view_case, name='case'),
+    path('case/make', viewsCase.view_case),
+
+    # 用例页接口
+    path('api/create_case', viewsCase.api_create_case),
+    path('api/get_case_data', viewsCase.api_get_case),
+    path('api/get_case_count', viewsCase.api_get_caseCount),
+    path('api/get_next_case', viewsCase.api_get_nextCase),
+    path('api/get_back_case', viewsCase.api_get_backCase),
+    path('api/get_next_newCase', viewsCase.api_get_nextNewCase),
+    path('api/modify_case_data', viewsCase.api_modify_case),
+    path('api/modify_case_status', viewsCase.api_modify_caseStatus),
+    path('api/delete_case', viewsCase.api_delete_case),
+    path('api/export_case', viewsCase.api_export_case),
+
+    # 版本管理页
     path('version', views.view_version, name='version'),
 
-
-    path('api/upload_report', views.api_upload_report),
-  
-    path('api/create_user', views.api_create_user),
-    path('api/create_case', views.api_create_caseData),
-
-    # 获取接口
-
-    path('api/get_case_data', views.api_get_caseData),
-    path('api/get_case_count', views.api_get_caseCount),
-    path('api/get_next_case', views.api_get_nextCase),
-    path('api/get_back_case', views.api_get_backCase),
-    path('api/get_next_newCase', views.api_get_nextNewCase),
-    path('api/get_project_status', views.api_get_projectStatus),
+    # 版本管理接口
     path('api/get_version_count', views.api_get_versionCount),
     path('api/get_version_data', views.get_version_data),
-    
-    # 修改接口
-
-    path('api/modify_case_data', views.api_modify_caseData),
-    path('api/modify_case_status', views.api_modify_caseStatus),
-    path('api/modify_project_status', views.api_modify_projectStatus),
-    
     path('api/modify_version_data', views.api_modify_versionData),
     path('api/modify_version_status', views.api_modify_versionStatus),
 
-    # 删除接口 
+    # 系统设置页
+    path('setting', views.view_setting, name='setting'),
 
-    path('api/delete_case', views.api_delete_case),
+    # 系统设置接口
+    path('api/create_user', views.api_create_user),
+    path('api/get_project_status', views.api_get_projectStatus),
+    path('api/modify_project_status', views.api_modify_projectStatus),
     path('api/delete_session', views.api_delete_session),
-
-    # 导出接口
-    path('api/export_case', views.api_export_case),
+    
+    # 其他接口
+    path('api/upload_report', views.api_upload_report),
 
     # 静态资源   
     re_path(r'media/(?P<path>.*)$', serve, {'document_root': MEDIA_ROOT}),

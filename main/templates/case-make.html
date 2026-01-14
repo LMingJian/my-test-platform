@@ -5,7 +5,7 @@
 <link type="text/css" rel="stylesheet" href="/static/css/case-make.css" />
 {% endblock %}
 
-{% block sidebars_item4 %}
+{% block sidebars_item3 %}
 <a href="/case" class="nav-link active selected">
 {% endblock %}
 
@@ -19,29 +19,30 @@
     <hr>
 </div>
 
-<div class="height-600 mb-3">
+<div class="mb-3">
     <div id='jsmind_nav' class='p-3'>
       <p><strong>序号: </strong>{{case.order}}</span></p>
       <p><strong>名称: </strong><span class='edit'>{{case.name}}</span></p>
       <p><strong>作者: </strong>{{case.creater}}</p>
       <p><strong>时间: </strong>{{case.create_time}}</p>
       <p><strong>状态: </strong>
-        {% if case.status == '通过' %}
+        {% if case.status == 2 %}
         <span class='badge bg-success'>通过</span>
-        {% elif case.status == '失败' %}
+        {% elif case.status == 3 %}
         <span class='badge bg-danger'>失败</span>
-        {% elif case.status == '阻塞' %}
+        {% elif case.status == 4 %}
         <span class='badge bg-warning text-dark'>阻塞</span>
         {% else %}
-        <span class='badge bg-secondary'>{{case.status}}</span>
+        <span class='badge bg-secondary'>{{case.get_status_display}}</span>
         {% endif %}
       </p>
       <hr>
-      <button type="button" class="btn btn-success me-1 case-status" value=0>通过</button>
-      <button type="button" class="btn btn-danger me-1 case-status" value=1>失败</button>
-      <button type="button" class="btn btn-warning case-status" value=2>阻塞</button>
-      <button type="button" class="btn btn-secondary mt-2 me-1" id='save'>保存</button>
-      <button type="button" class="btn btn-secondary mt-2" id='next-save'>保存并新建</button>
+      <button type="button" class="btn btn-success me-1 case-status btn-sm" value=2>通过</button>
+      <button type="button" class="btn btn-danger me-1 case-status btn-sm" value=3>失败</button>
+      <button type="button" class="btn btn-warning case-status btn-sm" value=4>阻塞</button>
+      <button type="button" class="btn btn-warning case-status btn-sm" value=5>废弃</button>
+      <button type="button" class="btn btn-secondary mt-2 me-1 btn-sm" id='save'>保存</button>
+      <button type="button" class="btn btn-secondary mt-2 btn-sm" id='next-save'>保存并新建</button>
       <hr>
       <p><strong>Enter: </strong>添加同级节点</p>
       <p><strong>Insert: </strong>添加下级节点</p>
