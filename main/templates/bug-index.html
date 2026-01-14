@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 
 {% block sidebars_item2 %}
-<a href="/workspace" class="nav-link active selected">
+<a href="/bug" class="nav-link active selected">
 {% endblock %}
 
 {% block content %}
     {% if user.username != '' %}
     <!-- User function -->
     <div class="btn-group" role="group">
-      <button type="button" class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#workspaceModal">创建项目</button>
+      <button type="button" class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#projectModal">创建项目</button>
     </div>
     {% endif %}
 
@@ -16,13 +16,13 @@
 
     <!-- Item list -->
     <div id='list-content' class='min-width-600'>
-      <div class='row'>
+      <div class='row list-row'>
         {% for data in project_list %}
         {% cycle 'row1' 'row2' as rowcolors silent %}
         {% if rowcolors == 'row1' %}
           <div class='col-6'>
             <div class="list-group mb-1">
-              <a href="workspace?id={{data.id}}" class="list-group-item list-group-item-action d-flex gap-3 py-3">
+              <a href="bug?id={{data.id}}" class="list-group-item list-group-item-action d-flex gap-3 py-3">
                 <img src="/static/pic/avatar.png" alt="twbs" width="32" height="32" class="rounded-circle flex-shrink-0">
                 <div class="d-flex gap-2 w-100 justify-content-between">
                   <div>
@@ -39,7 +39,7 @@
         {% if rowcolors == 'row2' %}
           <div class='col-6'>
             <div class="list-group mb-1">
-              <a href="workspace?id={{data.id}}" class="list-group-item list-group-item-action d-flex gap-3 py-3">
+              <a href="bug?id={{data.id}}" class="list-group-item list-group-item-action d-flex gap-3 py-3">
                 <img src="/static/pic/avatar.png" alt="twbs" width="32" height="32" class="rounded-circle flex-shrink-0">
                 <div class="d-flex gap-2 w-100 justify-content-between">
                   <div>
@@ -58,7 +58,7 @@
 {% endblock %}
 
 {% block model %}
-<div class="modal fade" id="workspaceModal" tabindex="-1">
+<div class="modal fade" id="projectModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
@@ -66,10 +66,10 @@
       </div>
       <div class="modal-body">
         <div class="input-group mb-3">
-          <label for='workspace-name'><span class="input-group-text">项目名称</span></label>
-          <input type="text" class="form-control" id='workspace-name'>
+          <label for='project-name'><span class="input-group-text">项目名称</span></label>
+          <input type="text" class="form-control" id='project-name'>
         </div>
-        <span>PS: 此处创建的项目会同步出现在用例收集</span>
+        <span>PS: 此处创建的项目会同步出现在用例管理</span>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
@@ -81,5 +81,5 @@
 {% endblock %}
 
 {% block script %}
-<script src="/static/js/workspace-index.js"></script>
+<script src="/static/js/bug-index.js"></script>
 {% endblock %}

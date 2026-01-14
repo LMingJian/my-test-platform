@@ -1,7 +1,7 @@
 from django.urls import path, re_path
 from django.views.static import serve
 from TestPlatform.settings import MEDIA_ROOT, STATIC_ROOT
-from main import views, viewsIndex, viewsRelease
+from main import views, viewsBug, viewsIndex, viewsRelease
 
 urlpatterns = [
     # 首页与登录页
@@ -28,7 +28,25 @@ urlpatterns = [
     path('api/replace_release', viewsRelease.api_replace_release),
 
     # 缺陷管理页
-    path('workspace', views.view_workspace, name='workspace'),
+    path('bug', viewsBug.view_bug, name='bug'),
+
+    # 缺陷页接口
+    path('api/bug_count', viewsBug.api_bug_count),
+    path('api/create_test_project', viewsBug.api_create_test_project),
+    path('api/create_node', viewsBug.api_create_node),
+    path('api/create_bug', viewsBug.api_create_bug),
+    path('api/create_version', viewsBug.api_create_version),
+    path('api/create_tag', viewsBug.api_create_tag),
+    path('api/get_node', viewsBug.api_get_node),
+    path('api/get_bug', viewsBug.api_get_bug),
+    path('api/get_version', viewsBug.api_get_version),
+    path('api/get_tag', viewsBug.api_get_tag),
+    path('api/modify_bug', viewsBug.api_modify_bug),
+    path('api/modify_node', viewsBug.api_modify_node),
+    path('api/delete_node', viewsBug.api_delete_node),
+    path('api/export_bug', viewsBug.api_export_bug),
+    
+    # 用例页
     path('setting', views.view_setting, name='setting'),
     path('case', views.view_case, name='case'),
     path('case_make', views.view_case_make, name='case_make'),
@@ -36,21 +54,12 @@ urlpatterns = [
 
 
     path('api/upload_report', views.api_upload_report),
-
-    path('api/create_workspace_project', views.api_create_workspaceProject),
+  
     path('api/create_user', views.api_create_user),
-    path('api/create_tag', views.api_create_tag),
-    path('api/create_version', views.api_create_version),
-    path('api/create_node', views.api_create_node),
-    path('api/create_bug', views.api_create_bug),
     path('api/create_case', views.api_create_caseData),
 
     # 获取接口
-    path('api/get_node', views.api_get_node),
-    path('api/get_bug_data', views.api_get_bugData),
-    path('api/get_bug_father', views.api_get_bugFather),
-    path('api/get_version', views.api_get_version),
-    path('api/get_bug_count', views.api_get_bugCount),
+
     path('api/get_case_data', views.api_get_caseData),
     path('api/get_case_count', views.api_get_caseCount),
     path('api/get_next_case', views.api_get_nextCase),
@@ -61,25 +70,20 @@ urlpatterns = [
     path('api/get_version_data', views.get_version_data),
     
     # 修改接口
-    path('api/modify_bug_status', views.api_modify_bugStatus),
-    path('api/modify_bug_tag', views.api_modify_bugTag),
-    path('api/modify_bug_data', views.api_modify_bugData),
-    path('api/modify_bug_version', views.api_modify_bugVersion),
-    path('api/modify_bug_type', views.api_modify_bugType),
+
     path('api/modify_case_data', views.api_modify_caseData),
     path('api/modify_case_status', views.api_modify_caseStatus),
     path('api/modify_project_status', views.api_modify_projectStatus),
-    path('api/modify_node', views.api_modify_node),
+    
     path('api/modify_version_data', views.api_modify_versionData),
     path('api/modify_version_status', views.api_modify_versionStatus),
 
     # 删除接口 
-    path('api/delete_node', views.api_delete_node),
+
     path('api/delete_case', views.api_delete_case),
     path('api/delete_session', views.api_delete_session),
 
     # 导出接口
-    path('api/export_bug', views.api_export_bug),
     path('api/export_case', views.api_export_case),
 
     # 静态资源   

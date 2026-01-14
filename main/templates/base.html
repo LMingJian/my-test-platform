@@ -43,7 +43,7 @@
 
 <!-- Header -->
 <header>
-  <nav class="navbar navbar-dark bg-dark">
+  <nav class="navbar navbar-dark bg-dark" style='height: 8vh;'>
     <div class="container-fluid">
       <a class="navbar-brand" href="/">
           <img src="/static/pic/logo.png" width="180" title='logo'>
@@ -53,7 +53,7 @@
 </header>
 
 <!-- Main Content -->
-<main>
+<main style='height: 92vh;'>
 
   <!-- Sidebars -->
   <div class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark" style='width: 220px'>
@@ -105,7 +105,7 @@
 
     <!-- User List -->
     <hr>
-    <div class="dropdown" style='margin-bottom:70px'>
+    <div class="dropdown">
       <a href="javascript:void(0);" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser" data-bs-toggle="dropdown">
         <img src="/static/pic/avatar.png" alt="" width="32" height="32" class="rounded-circle me-2">
           {% if user.username != '' %}

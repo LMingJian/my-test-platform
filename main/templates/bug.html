@@ -1,87 +1,78 @@
 {% extends "base.html" %}
 
 {% block css %}
-<link href="/static/css/workspace.css" rel="stylesheet">
+<link href="/static/css/bug.css" rel="stylesheet">
 {% endblock %}
 
 {% block sidebars_item2 %}
-<a href="/workspace" class="nav-link active selected">
+<a href="/bug" class="nav-link active selected">
 {% endblock %}
 
 {% block content %}
 <div class='row workspace-row'>
+
+    <!-- 主栏目 -->
     <div id='bug-item' class='col-8'>
       <h1 id='project-{{project.id}}'>{{project.name}}</h1>
       <hr>
       
       {% for h1, h2_tree in node_tree.items %} 
         <h2 id='h1-{{h1.id}}'>{{h1.number}} | {{h1.name}}</h2>
-        {% if h1.bug_count != 0 %}
         <ul class="accordion list-group" id="accordionh1-{{h1.id}}">
           {% for each in h1_bug %}
             {% if h1.id == each.h1.id %}
-              {% if all == 1 %}
-                {% include "workspace-ul-all.html" with title="h1" toggle=h1.id x_tag=tag x_status=status%}
-              {% else %}
-                {% include "workspace-ul.html" with title="h1" toggle=h1.id x_tag=tag x_status=status%}
-              {% endif %}
+              {% include "bug-ul.html" with title="h1" toggle=h1.id x_tag=tag x_status=status%}
             {% endif %}
           {% endfor %}
         </ul>
-        {% endif %}
         <hr>
 
         {% for h2, h3_tree in h2_tree.items %}
           <h3 class='margin-25' id='h2-{{h2.id}}'>{{h2.number}} | {{h2.name}}</h3>
-          {% if h2.bug_count != 0 %}
           <ul class="accordion list-group margin-25" id="accordionh2-{{h2.id}}">
             {% for each in h2_bug %}
               {% if h2.id == each.h2.id %}
-                {% if all == 1 %}
-                  {% include "workspace-ul-all.html" with title="h2" toggle=h2.id x_tag=tag x_status=status%}
-                {% else %}
-                  {% include "workspace-ul.html" with title="h2" toggle=h2.id x_tag=tag x_status=status%}
-                {% endif %}
+                {% include "bug-ul.html" with title="h2" toggle=h2.id x_tag=tag x_status=status%}
               {% endif %}
             {% endfor %}
           </ul>
-          {% endif %}
           <hr>
 
             {% for h3, h4_tree in h3_tree.items %}
               <h4 class='margin-50' id='h3-{{h3.id}}'>{{h3.number}} | {{h3.name}}</h4>
-              {% if h3.bug_count != 0 %}
               <ul class="accordion list-group margin-50" id="accordionh3-{{h3.id}}">
                 {% for each in h3_bug %}
                   {% if h3.id == each.h3.id %}
-                    {% if all == 1 %}
-                      {% include "workspace-ul-all.html" with title="h3" toggle=h3.id x_tag=tag x_status=status%}
-                    {% else %}
-                      {% include "workspace-ul.html" with title="h3" toggle=h3.id x_tag=tag x_status=status%}
-                    {% endif %}
+                    {% include "bug-ul.html" with title="h3" toggle=h3.id x_tag=tag x_status=status%}
                   {% endif %}
                 {% endfor %}
               </ul>
-              {% endif %}
               <hr>
 
-                {% for h4 in h4_tree %}
-                  <h5 class='margin-75' id='h4-{{h4.id}}'>{{h4.number}} | {{h4.name}}</h5>
-                  {% if h4.bug_count != 0 %}
-                  <ul class="accordion list-group margin-75" id="accordionh4-{{h4.id}}">
-                    {% for each in h4_bug %}
-                      {% if h4.id == each.h4.id %}
-                        {% if all == 1 %}
-                          {% include "workspace-ul-all.html" with title="h4" toggle=h4.id x_tag=tag x_status=status%}
-                        {% else %}
-                          {% include "workspace-ul.html" with title="h4" toggle=h4.id x_tag=tag x_status=status%}
-                        {% endif %}
+              {% for h4, h5_tree in h4_tree.items %}
+                <h5 class='margin-75' id='h4-{{h4.id}}'>{{h4.number}} | {{h4.name}}</h4>
+                <ul class="accordion list-group margin-75" id="accordionh4-{{h4.id}}">
+                  {% for each in h4_bug %}
+                    {% if h4.id == each.h4.id %}
+                      {% include "bug-ul.html" with title="h4" toggle=h4.id x_tag=tag x_status=status%}
+                    {% endif %}
+                  {% endfor %}
+                </ul>
+                <hr>
+
+                {% for h5 in h5_tree %}
+                  <h6 class='margin-75' id='h5-{{h5.id}}'>{{h5.number}} | {{h5.name}}</h6>
+                  <ul class="accordion list-group margin-75" id="accordionh5-{{h5.id}}">
+                    {% for each in h5_bug %}
+                      {% if h5.id == each.h5.id %}
+                        {% include "bug-ul.html" with title="h5" toggle=h5.id x_tag=tag x_status=status%}
                       {% endif %}
                     {% endfor %}
                   </ul>
-                  {% endif %}
                   <hr>
                 {% endfor %}
+
+              {% endfor %}
                       
             {% endfor %}
 
@@ -92,6 +83,8 @@
       <div class='div-blank'></div>
         
     </div>
+
+    <!-- 侧边工具列表 -->
     <div id='work-catalogue' class='col'>
         <div class="btn-group" role="group">
             <button type="button" class="btn btn-outline-dark" id='back-button'>返回</button>
@@ -103,14 +96,26 @@
             <button type="button" class="btn btn-outline-dark btn-import" data-bs-toggle="modal" data-bs-target="#addBugModal">添加BUG</button>
             {% endif %}
         </div>
+        {% if user.username != '' %}
+        <div class="btn-group" role="group">
+          {% if all != 1 %}
+          <button type="button" class="btn btn-outline-dark btn-sm me-2" id='show-all'>展示全部</button>
+          {% else %}
+          <button type="button" class="btn btn-outline-dark btn-sm me-2" id='show-path'>展示部分</button>
+          {% endif %}
+          <button type="button" class="btn btn-outline-dark btn-sm" data-bs-toggle="modal" data-bs-target="#addTagModal">添加Tag</button>
+        </div>
+        {% endif %}
         <hr class='mb-0'>
         <nav id="work-navbar" class="navbar navbar-light flex-column align-items-stretch p-2"></nav>
     </div>
+
 </div>
 
 {% endblock %}
 
 {% block model %}
+<!-- 添加版本 -->
 <div class="modal fade" id="addVersionModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -135,6 +140,28 @@
   </div>
 </div>
 
+<!-- 添加标签 -->
+<div class="modal fade" id="addTagModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">添加标签</h5>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <span class="input-group-text">标签名称</span>
+          <input class="form-control" title='tag'></input>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+        <button type="button" class="btn btn-primary">确认</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 删除节点 -->
 <div class="modal fade" id="deleteNodeModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -152,6 +179,7 @@
   </div>
 </div>
 
+<!-- 修改节点 -->
 <div class="modal fade" id="modifyNodeModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -174,7 +202,7 @@
   </div>
 </div>
 
-
+<!-- 帮助手册 -->
 <div class="modal fade" id="helpModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
@@ -199,11 +227,11 @@
           </li>
           <li>BUG 标签(如需添加新的标签,请联系管理员)
             <ul>
-              <li><span class="badge rounded-pill bg-primary">4K</span>:&nbsp;4K 版本</li>
+              <li><span class="badge rounded-pill bg-primary">固定</span>:&nbsp;固定版本</li>
               <li><span class="badge rounded-pill bg-dark">偶现</span>:&nbsp;偶然出现</li>
             </ul>
           </li>
-          <li>最多支持 4 层节点:&nbsp;H1,H2,H3,H4,节点添加时选项 H1,H2,H3,表示的是导入节点时的父节点。当不选择时,将在最上级中导入节点 H1</li>
+          <li>最多支持 5 层节点:&nbsp;H1,H2,H3,H4,H5,节点添加时选项 H1,H2,H3,H4,表示的是导入节点时的父节点。当不选择时,将在最上级中导入节点 H1</li>
           <li>节点将以添加时的序号进行排序</li>
           <li>BUG 添加时同理,必须选择对应的节点才能在添加,即至少要选择 H1 节点</li>
           <li>BUG 添加标签选择中,可以按下 Ctrl 进行多选</li>
@@ -218,7 +246,7 @@
   </div>
 </div>
 
-
+<!-- 添加BUG备注 -->
 <div class="modal fade" id="addBugNotesModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -243,6 +271,7 @@
   </div>
 </div>
 
+<!-- 添加BUG弹窗 -->
 <div class="modal fade" id="addBugModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -252,19 +281,23 @@
       <div class="modal-body">
         <div class="input-group">
           <label class="input-group-text">H1</label>
-          <select class="form-select node_to_h1" title='bug_to_h1'>
+          <select class="form-select node_to_h1" name='bug_to_h1'>
             <option selected value=''>Choose...</option>
           </select>
           <label class="input-group-text">H2</label>
-          <select class="form-select node_to_h2" title='bug_to_h2'>
+          <select class="form-select node_to_h2" name='bug_to_h2'>
             <option selected value=''>Choose...</option>
           </select>
           <label class="input-group-text">H3</label>
-          <select class="form-select node_to_h3" title='bug_to_h3'>
+          <select class="form-select node_to_h3" name='bug_to_h3'>
             <option selected value=''>Choose...</option>
           </select>
           <label class="input-group-text">H4</label>
-          <select class="form-select node_to_h4" title='bug_to_h4'>
+          <select class="form-select node_to_h4" name='bug_to_h4'>
+            <option selected value=''>Choose...</option>
+          </select>
+          <label class="input-group-text">H5</label>
+          <select class="form-select node_to_h5" name='bug_to_h5'>
             <option selected value=''>Choose...</option>
           </select>
         </div>
@@ -281,14 +314,14 @@
           <select class="form-select" id="bug_status" title='bug_status'>
             <option selected value=''>Choose...</option>
             {% for each in status %}
-            <option value="status-{{each.id}}">{{each.status}}</option>
+            <option value="status-{{each.id}}">{{each.name}}</option>
             {% endfor %}
           </select>
           <label class="input-group-text" for="bug_type">类型</label>
           <select class="form-select" id="bug_type" title='bug_type'>
             <option selected value=''>Choose...</option>
             {% for each in type %}
-            <option value="type-{{each.id}}">{{each.type}}</option>
+            <option value="type-{{each.id}}">{{each.name}}</option>
             {% endfor %}
           </select>
           <label class="input-group-text">出现版本</label>
@@ -300,9 +333,6 @@
           <label class="input-group-text" for="bug_tag">标签</label>
           <select class="form-select" multiple size="3" id="bug_tag" title='bug_tag'>
             <option selected value=''>Choose...</option>
-            {% for each in tag %}
-            <option value="tag-{{each.id}}">{{each.tag}}</option>
-            {% endfor %}
           </select>
         </div>
       </div>
@@ -314,6 +344,7 @@
   </div>
 </div>
 
+<!-- 添加BUG节点 -->
 <div class="modal fade" id="addNodeModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -336,6 +367,12 @@
         <div class="input-group">
           <label class="input-group-text">H3</label>
           <select class="form-select node_to_h3" title='node_to_h3'>
+            <option selected value=''>Choose...</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-group-text">H4</label>
+          <select class="form-select node_to_h4" title='node_to_h4'>
             <option selected value=''>Choose...</option>
           </select>
         </div>
@@ -380,5 +417,5 @@
 {% endblock %}
 
 {% block script %}
-<script src="/static/js/workspace.js"></script>
+<script src="/static/js/bug.js"></script>
 {% endblock %}
