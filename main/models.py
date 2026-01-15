@@ -184,7 +184,7 @@ class Bug_Note(models.Model):
     create_time = models.DateTimeField(default=timezone.now)
 
     def __str__(self):
-        return self.create_time
+        return self.content
 
 class Case_Data(models.Model):
     """用例数据"""
@@ -216,7 +216,7 @@ class Feedback_Rank(models.Model):
     status = models.BooleanField(default=True)
 
     def __str__(self):
-        return f'{self.rank}'
+        return f'{self.name}'
     
 class Feedback(models.Model):
     object = models.manager

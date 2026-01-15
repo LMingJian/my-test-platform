@@ -18,6 +18,26 @@
 
 ## 3.图例
 
+**所有图例请查看 image 文件夹**
+
+![alt text](images/image-0.png)
+
+![alt text](images/image-1.png)
+
+![alt text](images/image-2.png)
+
+![alt text](images/image-9.png)
+
+![alt text](images/image-3.png)
+
+![alt text](images/image-5.png)
+
+![alt text](images/image-4.png)
+
+![alt text](images/image-6.png)
+
+![alt text](images/image-7.png)
+
 ## 4.项目配置
 
 Python 版本建议 3.10，建议通过 Pycharm 创建 venv 虚拟环境进行开发。
@@ -96,3 +116,7 @@ Django, Echarts, Bootstrap, jQuery, jsMind, Python
 - `views.py`：页面文件，平台主要内容都在此
 - `templates`：HTML 模板文件文件夹，包含所有 HTML 界面主体
 - `settings.py`：配置文件，一些 django 系统功能在此配置
+
+## 项目部署
+
+请查看文件 [ README2DEPLOY ](README2DEPLOY.md)
