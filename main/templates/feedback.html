@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block css %}
+<link href="/static/css/feedback.css" rel="stylesheet">
+{% endblock %}
+
+{% block sidebars_item5 %}
+<a href="/feedback" class="nav-link active selected">
+{% endblock %}
+
+{% block content %}
+
+  <div class='container-header'>
+    <h2>{{p_name}}</h2>
+    <hr>
+    <div class="btn-group" role="group">
+      <button type="button" class="btn btn-outline-dark me-2" id='back-button'>返回</button>
+      <button type="button" class="btn btn-outline-dark me-2" data-bs-toggle="modal" data-bs-target="#addFeedback">添加反馈</button>
+    </div>
+    <hr>
+  </div>
+
+  <div class='container-body'>
+    {% for o in feedback %}
+      {% cycle '1' '2' '3' as flag silent %}
+      {% if flag == '1' %}
+      <div class="row">
+      {% endif %}
+        <div class="col-4">
+          <div class="card card-style">
+            {% if o.rank.name == '紧急' %}
+            <div class="card-header bg-danger text-white">
+            {% elif o.rank.name == '一般' %}
+            <div class="card-header bg-warning text-white">
+            {% elif o.rank.name == '建议' %}
+            <div class="card-header bg-info text-white">
+            {% elif o.rank.name == '处理中' %}
+            <div class="card-header bg-success text-white">
+            {% else %}
+            <div class="card-header">
+            {% endif %}
+              @{{o.department}}, {{o.user}}, {{o.create_time}}
+            </div>
+            <div class="card-body">
+              <h6>{{o.version}}</h6>
+              <blockquote class="blockquote mb-0">
+                {{o.content|linebreaks}}
+              </blockquote>
+            </div>
+            <div class="card-footer">
+              <div class="btn-group btn-group-sm float-right" role="group">
+                <button type="button" class="btn btn-dark feedbackfile" id='feedbackFile-{{o.id}}'>附件</button>
+                <button type="button" class="btn btn-dark feedbackchat" id='feedback-{{o.id}}'>交流</button>
+                <select class="btn btn-dark selectFeedBackTag" id='select-{{o.id}}' title="inputGroupSelect">
+                  {% with o.rank.name as rx %}
+                  <option selected="" value="">{{rx}}</option>
+                  {% for r in rank %}
+                  {% if r.name != rx %}
+                    {% if user.username == 'admin' %}
+                    <option value={{r.id}}>{{r.name}}</option>
+                    {% else %}
+                    {% if r.name != '处理中' and r.name != '关闭' %}
+                    <option value={{r.id}}>{{r.name}}</option>
+                    {% endif %}
+                    {% endif %}
+                  {% endif %}
+                  {% endfor %}  
+                  {% endwith %}   
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% if flag == '3' %}
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+{% endblock %}
+
+{% block model %}
+<div class="modal fade" id="addFeedback" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addFeedbackTitle">添加反馈</h5>
+      </div>
+      <div class="modal-body">
+        <div class="input-group mb-3">
+          <span class="input-group-text">@</span>
+          <input type="text" class="form-control department" placeholder="部门">
+          <span class="input-group-text">@</span>
+          <input type="text" class="form-control user" placeholder="姓名">
+          <label class="input-group-text" for="feedback_status">状态</label>
+          <select class="form-select" id="feedback_status" title='feedback_status'>
+            <option selected value=''>Choose...</option>
+              {% for r in rank %}
+              {% if r.name != rx %}
+                {% if user.username == 'admin' %}
+                <option value={{r.id}}>{{r.name}}</option>
+                {% else %}
+                {% if r.name != '处理中' and r.name != '关闭' %}
+                <option value={{r.id}}>{{r.name}}</option>
+                {% endif %}
+                {% endif %}
+              {% endif %}
+              {% endfor %}  
+          </select>
+        </div>
+        <div class="input-group mb-3">
+          <label class="input-group-text" for="feedback_version">产品/版本</label>
+          <select class="form-select" id="feedback_version" title='feedback_version'>
+            <option selected value=''>Choose...</option>
+            {% for r in version %}
+            <option value="{{r.id}}">{{r.name}}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="input-group mb-3">
+          <span class="input-group-text">反馈内容</span>
+          <textarea class="form-control" title='notes'></textarea>
+        </div>
+        <div class="input-group" id='annexes'>
+          <span class="input-group-text">附件</span>
+          <div class="target" contenteditable="true"></div>
+          <button class="btn btn-secondary" type="button">上传</button>
+        </div>
+        <p class='mt-2 mb-0 ms-1'>PS: 附件仅支持图片, 在附件输入框粘贴图片以上传。【文件IDs: <span class='fileshow badge bg-success'></span>】</p>
+        <p class='mt-2 mb-0 ms-1 fw-bold bg-success text-white ps-1 tip'></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+        <button type="button" class="btn btn-primary">确认</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="addFeedbackChat" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addFeedbackChatTitle">反馈交流</h5>
+      </div>
+      <div class="modal-body">
+        <div class='history'>
+        </div>
+        <hr>
+        <div class="input-group mb-3">
+          <span class="input-group-text">@</span>
+          <input type="text" class="form-control department" placeholder="部门">
+          <span class="input-group-text">@</span>
+          <input type="text" class="form-control user" placeholder="姓名">
+        </div>
+        <div class="input-group mb-3">
+          <span class="input-group-text">交流内容</span>
+          <textarea class="form-control" title='notes'></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+        <button type="button" class="btn btn-primary">确认</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="showFeedbackFile" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="showFeedbackFileTitle">附件展示</h5>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <span class="input-group-text">附件</span>
+          <div class="target" contenteditable="true"></div>
+          <button class="btn btn-secondary" type="button">上传</button>
+        </div>
+        <p class='mt-2 mb-2 ms-1'>PS: 附件仅支持图片。【文件IDs: <span class='fileshow badge bg-success'></span>】</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="/static/js/feedback.js"></script>
+{% endblock %}

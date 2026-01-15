@@ -15,6 +15,7 @@ class MainConfig(AppConfig):
         # 使用 apps 延迟加载模型，避免在初始化模型前加载
         Bug_Status = apps.get_model('main', 'Bug_Status')
         Bug_Type = apps.get_model('main', 'Bug_Type')
+        Feedback_Rank = apps.get_model('main', 'Feedback_Rank')
 
         if not Bug_Status.objects.exists():
             import_data = ['建议', '警告', '严重', '已改', '不改', '仍有问题', '已改并关闭', '不改并关闭', '搁置']
@@ -26,4 +27,8 @@ class MainConfig(AppConfig):
             for each in import_data:
                 name, note = each.split(',')
                 Bug_Type.objects.create(name=name, notes=note)
-        
+
+        if not Feedback_Rank.objects.exists():
+            import_data = ['紧急', '一般', '建议', '处理中', '关闭']
+            for each in import_data:
+                Feedback_Rank.objects.create(name=each)

@@ -11,6 +11,7 @@ reg_list = [
     Bug_Data, Bug_Note, 
     Bug_Tag, Bug_Status, Bug_Type, 
     Case_Data, Test_Report,
+    Feedback, Feedback_Rank, Feedback_Chat, Feedback_File
     ]
 
 for each in reg_list:

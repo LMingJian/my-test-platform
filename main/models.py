@@ -209,3 +209,36 @@ class Test_Report(models.Model):
 
     def __str__(self):
         return self.name
+
+class Feedback_Rank(models.Model):
+    object = models.manager
+    name = models.CharField(max_length=500)
+    status = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f'{self.rank}'
+    
+class Feedback(models.Model):
+    object = models.manager
+    project = models.ForeignKey(Test_Project, on_delete=models.SET_NULL, blank=True, null=True)
+    department = models.CharField(max_length=100, default='None')
+    user = models.CharField(max_length=100)
+    content = models.TextField(max_length=500)
+    rank = models.ForeignKey(Feedback_Rank, on_delete=models.SET_NULL, blank=True, null=True)
+    version = models.ForeignKey(Test_Project_Version, on_delete=models.SET_NULL, blank=True, null=True)
+    file = models.CharField(max_length=100, default='')
+    create_time = models.DateTimeField(default=timezone.now)
+
+class Feedback_Chat(models.Model):
+    object = models.manager
+    father = models.ForeignKey(Feedback, on_delete=models.CASCADE)
+    content = models.TextField(max_length=500)
+    department = models.CharField(max_length=100, default='None')
+    user = models.CharField(max_length=100)
+    create_time = models.DateTimeField(default=timezone.now)
+
+class Feedback_File(models.Model):
+    object = models.manager
+    uuid = models.CharField(max_length=100)
+    create_time = models.DateTimeField(default=timezone.now)
+

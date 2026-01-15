@@ -1,0 +1,44 @@
+.card-style {
+    width: 33rem;
+    margin-bottom: 1rem;
+}
+
+.modal-dialog {
+    max-width: 600px;
+}
+
+textarea {
+    height: 120px;
+}
+
+.history p {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+#annexes .target {
+    border: 1px solid #ced4da;
+    padding: 5px;
+    width: 79%;
+}
+
+#annexes .target img{
+    width: 200px;
+    margin: 3px;
+}
+
+#showFeedbackFile .modal-body img{
+    width: 560px;
+    margin-bottom: 3px;
+}
+
+#showFeedbackFile .target {
+    border: 1px solid #ced4da;
+    padding: 5px;
+    width: 79%;
+}
+
+#showFeedbackFile .target img{
+    width: 200px;
+    margin: 3px;
+}

@@ -1,7 +1,7 @@
 from django.urls import path, re_path
 from django.views.static import serve
 from TestPlatform.settings import MEDIA_ROOT, STATIC_ROOT
-from main import viewsBug, viewsIndex, viewsRelease, viewsCase, viewsSetting, viewsVersion
+from main import viewsBug, viewsIndex, viewsRelease, viewsCase, viewsSetting, viewsVersion, viewsFeedback
 
 urlpatterns = [
     # 首页与登录页
@@ -86,4 +86,17 @@ urlpatterns = [
     # 静态资源   
     re_path(r'media/(?P<path>.*)$', serve, {'document_root': MEDIA_ROOT}),
     re_path(r'static/(?P<path>.*)$', serve, {'document_root': STATIC_ROOT}),
+
+    # 反馈管理页
+    path('feedback', viewsFeedback.view_feedback, name='feedback'),
+
+    # 反馈管理接口
+    path('api/add_feedback', viewsFeedback.api_add_feedback),
+    path('api/add_feedback_chat', viewsFeedback.api_add_feedbackChat),
+    path('api/upload_feedback', viewsFeedback.api_upload_feedback),
+    path('api/get_feedback_chat', viewsFeedback.api_get_feedbackChat),
+    path('api/get_feedback_file', viewsFeedback.api_get_feedbackFile),
+    path('api/get_feedback_count', viewsFeedback.api_get_feedbackCount),
+    path('api/change_feedback_status', viewsFeedback.api_change_feedbackStatus),
+
 ]
