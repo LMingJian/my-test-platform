@@ -29,29 +29,6 @@ $(document).ready(function(){
 
     })
 
-    $('.add-tag .btn').click(()=>{
-        let name = $('.add-tag .tagname').val();
-        if(name == ''){
-            $(".toast-body").text('创建失败');
-            return toast.show();
-        }
-        $.ajax({
-            type: 'post',
-            url: '/api/create_tag',
-            data: {'sid': user_id, 'tag': name},
-            headers: { 'X-CSRFToken': csrftoken },
-            success: function(res) {
-                // 判断是否接收成功
-                if (res.status !== 10000) {
-                    $(".toast-body").text('创建失败');
-                    return toast.show();
-                }else{
-                    return window.location.reload();
-                }
-            },
-        })
-    })
-
     $('.delete-session').click(()=>{
         $.ajax({
             type: 'delete',
@@ -63,7 +40,7 @@ $(document).ready(function(){
                     $(".toast-body").text('删除失败');
                     return toast.show();
                 }else{
-                    return window.location.reload();
+                    return $(window).attr('location', '/');
                 }
             },
         })

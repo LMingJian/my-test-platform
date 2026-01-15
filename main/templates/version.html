@@ -4,7 +4,7 @@
 <link href="/static/css/version.css" rel="stylesheet">
 {% endblock %}
 
-{% block sidebars_item3 %}
+{% block sidebars_item4 %}
 <a href="/version" class="nav-link active selected">
 {% endblock %}
 
@@ -43,14 +43,19 @@
         {% if user.username != '' %}
         <div class="btn-group btn-group-sm function" role="group" aria-label="Version maintenance">
             <button type="button" class="btn btn-outline-dark ver-title" id="title-{{key.id}}" data-bs-toggle="modal" data-bs-target="#modifyVersionModal">修改</button>
-            {% if key.status == '启用' %}
+            {% if key.status %}
             <button type="button" class="btn btn-outline-dark ver-switch" id="switch-{{key.id}}">禁用</button>
             {% else %}
             <button type="button" class="btn btn-outline-dark ver-switch active" id="switch-{{key.id}}">启用</button>
             {% endif %}
         </div>
         {% endif %}
-        <div class='time'>{{key.create_time | date:"Y-m-d" }}</div>
+        {% if key.status %}
+        <div class='time' style='font-weight: bold;color: blue'>已{{key.get_status_display}}</div>
+        {% else %}
+        <div class='time' style='font-weight: bold;color: black'>已{{key.get_status_display}}</div>
+        {% endif %}
+        <div class='time me-2'>{{key.create_time | date:"Y-m-d" }}</div>
         <ul>
             {% for each in value %}
             <li>{{each}}</li>

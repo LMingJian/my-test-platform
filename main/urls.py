@@ -1,7 +1,7 @@
 from django.urls import path, re_path
 from django.views.static import serve
 from TestPlatform.settings import MEDIA_ROOT, STATIC_ROOT
-from main import views, viewsBug, viewsIndex, viewsRelease, viewsCase
+from main import viewsBug, viewsIndex, viewsRelease, viewsCase, viewsSetting, viewsVersion
 
 urlpatterns = [
     # 首页与登录页
@@ -63,25 +63,25 @@ urlpatterns = [
     path('api/export_case', viewsCase.api_export_case),
 
     # 版本管理页
-    path('version', views.view_version, name='version'),
+    path('version', viewsVersion.view_version, name='version'),
 
     # 版本管理接口
-    path('api/get_version_count', views.api_get_versionCount),
-    path('api/get_version_data', views.get_version_data),
-    path('api/modify_version_data', views.api_modify_versionData),
-    path('api/modify_version_status', views.api_modify_versionStatus),
+    path('api/get_version_count', viewsVersion.api_get_versionCount),
+    path('api/get_version_data', viewsVersion.get_version_data),
+    path('api/modify_version_data', viewsVersion.api_modify_versionData),
+    path('api/modify_version_status', viewsVersion.api_modify_versionStatus),
 
     # 系统设置页
-    path('setting', views.view_setting, name='setting'),
+    path('setting', viewsSetting.view_setting, name='setting'),
 
     # 系统设置接口
-    path('api/create_user', views.api_create_user),
-    path('api/get_project_status', views.api_get_projectStatus),
-    path('api/modify_project_status', views.api_modify_projectStatus),
-    path('api/delete_session', views.api_delete_session),
+    path('api/create_user', viewsSetting.api_create_user),
+    path('api/get_project_status', viewsSetting.api_get_projectStatus),
+    path('api/modify_project_status', viewsSetting.api_modify_projectStatus),
+    path('api/delete_session', viewsSetting.api_delete_session),
     
     # 其他接口
-    path('api/upload_report', views.api_upload_report),
+    path('api/upload_report', viewsSetting.api_upload_report),
 
     # 静态资源   
     re_path(r'media/(?P<path>.*)$', serve, {'document_root': MEDIA_ROOT}),

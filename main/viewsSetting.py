@@ -9,29 +9,14 @@ from django.views.decorators.csrf import csrf_exempt
 
 from main import models
 
-# Create your views here.
+
 @login_required()
 def view_setting(request):
-    project = models.Project.objects.all()
+    project = models.Test_Project.objects.all()
     content = {
         'project': project,
     }
     return render(request, 'setting.html', content)
-
-def view_version(request):
-    id = request.GET.get('id', '')
-    if id == '':
-        project_list = models.Project.objects.exclude(if_bug=0).order_by('-create_time')
-        return render(request, 'version-index.html', context={'project_list': project_list})
-    version = models.Version.objects.filter(father_id=id).order_by('-create_time')
-    content = {}
-    for each in version:
-        note = each.note
-        temp = []
-        if note:
-            temp = note.split('\n')
-        content[each] = temp
-    return render(request, 'version.html', context={'content': content})
 
 #--------------接口---------------------------------------#
 
@@ -64,9 +49,9 @@ def api_get_projectStatus(request):
     """获取项目数据收集状态"""
     if request.method == "GET":
         project_id = request.GET.get('pid', '')
-        project = models.Project.objects.get(id=project_id)
-        bug_status = project.if_bug
-        case_status = project.if_case
+        project = models.Test_Project.objects.get(id=project_id)
+        bug_status = project.show_bug
+        case_status = project.show_case
         return my_response({'status': 10000, 'message': {'bug': bug_status, 'case': case_status}})
     
 def api_modify_projectStatus(request):
@@ -75,9 +60,9 @@ def api_modify_projectStatus(request):
         project_id = request.POST.get('pid', '')
         bug_status = request.POST.get('bug', '')
         case_status = request.POST.get('case', '')
-        project = models.Project.objects.get(id=project_id)
-        project.if_bug = bug_status
-        project.if_case = case_status
+        project = models.Test_Project.objects.get(id=project_id)
+        project.show_bug = True if bug_status == '1' else False
+        project.show_case = True if case_status == '1' else False
         project.save()
         return my_response({'status': 10000, 'message': 'Success'})
 
@@ -101,7 +86,7 @@ def api_upload_report(request):
             zip_org.extractall(path=zip_path.replace('.zip', ''))
             zip_org.close()
             os.remove(zip_path)
-            models.Test_Project.objects.create(name=report_name.replace('.zip', ''), uploader=report_uploader)
+            models.Test_Report.objects.create(name=report_name.replace('.zip', ''), uploader=report_uploader)
             return my_response({'status': 10000, 'message': 'Upload Success'})
         else:
             return my_response({'status': 10003, 'message': 'File is Null'})
@@ -125,54 +110,3 @@ def handle_uploaded_report(file, report_name):
             destination.write(chunk)
 
     return 1
-
-def api_get_versionCount(request):
-    """获取版本计数"""
-    if request.method == 'GET':
-        flag = request.GET.get('flag', '')
-        if flag == '0':
-            pid = request.GET.get('pid', '')
-            project = models.Project.objects.get(id=pid)
-            version = models.Version.objects.filter(father=project)
-            temp = {}
-            temp[f'{project.id}'] = len(version)
-            return my_response({'status': 10000, 'message': temp})            
-        elif flag == '1':
-            project_list = models.Project.objects.exclude(if_bug=0)
-            temp = {}
-            for each in project_list:
-                version = models.Version.objects.filter(father=each)
-                temp[f'{each.id}'] = len(version)
-            return my_response({'status': 10000, 'message': temp})
-        else:
-            return my_response({'status': 10001, 'message': 'Error'})
-        
-def api_modify_versionData(request):
-    if request.method == "POST":
-        vid = request.POST.get('vid', '')
-        title = request.POST.get('title', '')
-        note = request.POST.get('note', '')
-        version = models.Version.objects.get(id=vid)
-        version.name = title
-        version.note = note
-        version.save()
-        return my_response({'status': 10000, 'message': 'Success'})
-
-def api_modify_versionStatus(request):
-    if request.method == "GET":
-        vid = request.GET.get('vid', '')
-        version = models.Version.objects.get(id=vid)
-        status = version.status
-        if status == '启用':
-            version.status = '终止'
-            version.save()
-        else:
-            version.status = '启用'
-            version.save()
-        return my_response({'status': 10000, 'message': 'Success'})
-    
-def get_version_data(request):
-    if request.method == "GET":
-        vid = request.GET.get('vid', '')
-        version = models.Version.objects.get(id=vid)
-        return my_response({'status': 10000, 'title': version.name, 'note': version.note})
