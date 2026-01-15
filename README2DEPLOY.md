@@ -54,6 +54,8 @@ daemonize=uwsgi.log
 - 配置：`setting.py`，`DEBUG=False`，`ALLOWED_HOSTS=['*']`
 - 配置：`wsgi.py`，默认情况下，不需要对其进行配置
 
+> 在设置 DEBUG 为 False 后，务必执行 `python manage.py collectstatic` 让 Django 收集静态文件，以避免 `/admin` 界面 CSS 等文件丢失。
+
 # 连接 Django 与 uwsgi
 
 - 启动：`uwsgi --ini uwsgi.ini`，ini 内容需指定项目目录与 wsgi 文件
@@ -110,17 +112,6 @@ http{
         }
     }
 }
-```
-
-- Django 收集静态文件：`python manage.py collectstatic`
-
-```python
-# 指定收集静态文件的路径
-STATIC_ROOT = os.path.join(BASE_DIR, "static/")
-STATICFILES_FINDERS = (
-"django.contrib.staticfiles.finders.FileSystemFinder",
-"django.contrib.staticfiles.finders.AppDirectoriesFinder"
-)
 ```
 
 # 网络拓扑
